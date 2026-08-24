@@ -11,7 +11,7 @@ void main(void)
 {
     node *prepend = NULL; //This will be our start of our list. We do not need temp for prepending
     for (int i = 0; i < 6; i++)
-    {                                           //list
+    {                                           //prepend
                                                 //↓
                                                 //[5] → [4] → [3] → [2] → [1] → NULL
         node *ptr = malloc(sizeof(node));
