@@ -14,7 +14,6 @@ void main(void)
     n->next = NULL;
     node *tmp;
     tmp = n;
-    n->next = tmp->next;
     for (int i = 0; i < 4; i++)
     {
         node *ptr = malloc(sizeof(node));
