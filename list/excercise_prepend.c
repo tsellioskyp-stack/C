@@ -46,14 +46,13 @@ void main(void)
                                 //[1] → [2] → [3] → [4] → [5] → NULL
     for (int i = 0; i < 6; i++)
     {   
-        if (append == NULL)
+        if (temp == NULL)
         {
             node *n = malloc(sizeof(node));
             if (n == NULL)
             {
                 return 1;
             }
-            append = n;
             temp = n;
             n->number = i;
             n->next = NULL;
