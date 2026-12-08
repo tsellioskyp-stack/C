@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Album</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #111;
+            color: white;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        #nowPlaying {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        audio {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #trackList {
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid #333;
+        }
+
+        .track {
+            padding: 12px;
+            border-bottom: 1px solid #333;
+            cursor: pointer;
+        }
+
+        .track:hover {
+            background: #222;
+        }
+
+        .track.active {
+            background: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>My Album</h1>
+
+<div id="nowPlaying">Nothing playing</div>
+
+<audio id="player" controls>
+    Your browser does not support audio playback.
+</audio>
+
+<div class="buttons">
+    <button id="previous">⏮ Previous</button>
+    <button id="next">Next ⏭</button>
+</div>
+
+<div id="trackList"></div>
+
+
+<script>
+
+    // Put your FLAC filenames here, in album order.
+    const songs = [
+        "1-01 Magical Dream.flac",
+        "1-02 Ancodia.flac",
+        "1-03 Cobra Bora.flac",
+        "1-04 Pacific 202.flac",
+        "1-05 Donkey Doctor.flac",
+        "1-06 808080808.flac",
+        "1-07 Sunrise.flac",
+        "1-08 The Fat Shadow (Pointy Head Mix).flac",
+    ];
+
+
+    const player = document.getElementById("player");
+    const trackList = document.getElementById("trackList");
+    const nowPlaying = document.getElementById("nowPlaying");
+
+    let currentSong = 0;
+
+
+    // Create the song list
+    songs.forEach((song, index) => {
+
+        const track = document.createElement("div");
+
+        track.className = "track";
+        track.textContent = song;
+
+        track.addEventListener("click", () => {
+            playSong(index);
+        });
+
+        trackList.appendChild(track);
+    });
+
+
+    function playSong(index) {
+
+        // Go to last song if Previous is pressed on first song
+        if (index < 0) {
+            index = songs.length - 1;
+        }
+
+        // Go to first song if Next is pressed on last song
+        if (index >= songs.length) {
+            index = 0;
+        }
+
+        currentSong = index;
+
+        player.src = encodeURI(songs[currentSong]);
+
+        nowPlaying.textContent =
+            "Playing: " + songs[currentSong];
+
+        updateList();
+
+        player.play();
+    }
+
+
+    function updateList() {
+
+        const tracks = document.querySelectorAll(".track");
+
+        tracks.forEach((track, index) => {
+
+            track.classList.toggle(
+                "active",
+                index === currentSong
+            );
+
+        });
+
+        // Scroll current song into view
+        tracks[currentSong].scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+
+
+    // Previous button
+    document.getElementById("previous").addEventListener("click", () => {
+        playSong(currentSong - 1);
+    });
+
+
+    // Next button
+    document.getElementById("next").addEventListener("click", () => {
+        playSong(currentSong + 1);
+    });
+
+
+    // Automatically play next song when current song finishes
+    player.addEventListener("ended", () => {
+        playSong(currentSong + 1);
+    });
+
+
+    // Start with first song
+    playSong(0);
+
+</script>
+
+</body>
+</html>

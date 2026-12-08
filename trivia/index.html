@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+
+                // Part 1: Multiple Choice
+                const answers = document.querySelectorAll('.answer');
+                const feedback1 = document.querySelector('#feedback1');
+
+                answers.forEach(function(button) {
+                    button.addEventListener('click', function() {
+
+                        // Reset previous answers
+                        answers.forEach(function(answer) {
+                            answer.classList.remove('correct', 'incorrect');
+                        });
+
+                        if (button.dataset.correct === 'true') {
+                            button.classList.add('correct');
+                            feedback1.textContent = 'Correct!';
+                        } else {
+                            button.classList.add('incorrect');
+                            feedback1.textContent = 'Incorrect';
+                        }
+                    });
+                });
+
+                // Part 2: Free Response
+                const input = document.querySelector('#response');
+                const confirmButton = document.querySelector('#confirm');
+                const feedback2 = document.querySelector('#feedback2');
+
+                confirmButton.addEventListener('click', function() {
+                    const answer = input.value.trim().toLowerCase();
+
+                    input.classList.remove('correct', 'incorrect');
+
+                    if (answer === 'tokyo') {
+                        input.classList.add('correct');
+                        feedback2.textContent = 'Correct!';
+                    } else {
+                        input.classList.add('incorrect');
+                        feedback2.textContent = 'Incorrect';
+                    }
+                });
+
+            });
+        </script>
+    </head>
+
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice</h2>
+                <hr>
+
+                <h3>Which planet is known as the Red Planet?</h3>
+
+                <button class="answer" data-correct="false">Venus</button>
+                <button class="answer" data-correct="true">Mars</button>
+                <button class="answer" data-correct="false">Jupiter</button>
+                <button class="answer" data-correct="false">Saturn</button>
+
+                <p id="feedback1"></p>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+
+                <h3>What is the capital of Japan?</h3>
+
+                <input type="text" id="response" placeholder="Enter your answer">
+                <button id="confirm">Confirm</button>
+
+                <p id="feedback2"></p>
+            </div>
+        </div>
+    </body>
+</html>

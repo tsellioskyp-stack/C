@@ -1,0 +1,1 @@
+I would add fields like skips and times played, and take them into consideration as multipliers to the existing aura calculation.

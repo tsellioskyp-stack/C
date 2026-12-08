@@ -1,9 +1,9 @@
 names = ["Kelly", "David", "John"]
 
-name = input("Name: ")
+name = input("Dwse onoma: ")
 
-for n in names:
-    if name == n:
+for metavliti in names:
+    if name == metavliti:
         print("Found")
         break
 else:

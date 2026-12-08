@@ -1,0 +1,24 @@
+<!-- A simple signup form, that redirects to the hello page: -->
+<form action="/hello" method="GET"> <!-- This form submits the data as a GET request to the /hello route. It could, for example, submit this request to www.google.com -->
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required>
+    <button type="submit">Show name</button>
+</form>
+<!-- How this works: When the user submits the form, the data is sent as a GET request to the /hello route, where the name parameter is retrieved and displayed on the page. How does the "name" value get passed from the form to the /hello route? It is passed as a query parameter in the URL. form action="/hello" method="GET" is doing: When a user enters Maya and submits the form, the browser navigates to:
+
+Plaintext
+/hello?name=Maya
+
+so the name value is passed as a query parameter to the /hello route. -->
+
+<!-- To use the layout template, we extend it: -->
+{% extends "layout.html" %}
+
+{% block content %}
+
+<form action="/success" method="POST">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    <button type="submit">Input email</button>
+</form>
+{% endblock %}

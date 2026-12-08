@@ -1,0 +1,814 @@
+#include <stdio.h>
+
+- compilers: Source code -> machine code
+In case of error of "#include <stdio.h>", that means there are no compilers installed. Just  follow the tutorial on installing MSYS2. (Adding it to Environ, Add Environments, PATH, and i paste: C:/msys64/ucrt64/bin. After that, in VSC i select with intellisense my compiler, that is in C:/msys64/ucrt64/bin/gcc.exe
+
+Terminal (Powershell):	Step 1: code hello.c
+			Step 2: make hello (Compile)
+			Step 3: ./hello (run) ή στο cmd: hello
+
+Escape sequences:	/n [new line]
+			/r [carriage return]. It moves the cursor after the print action, completely to the left (So, i can lets say, print over the previously printed segment
+			/" [prints double quotes]
+
+Βοήθημα: manual.cs50.io
+
+CS50 own library: cs50.h
+-> get_string(..). Επειδή είναι custom lib, θα χρειαστεί να κατεβάσω το wsl.exe, windows Linux για να κάνω sudo apt install libcs50
+-> get_char, get_long, get_int, get_float...
+-> cmd:	wsl --install
+	wsl --install -d Ubuntu
+
+New user:	mitsu
+Password:	123456
+
+Μετά,
+->	sudo apt install build-essential git
+και τέλος, compile το αρχείο.c:
+->	gcc hello.c -o hello
+Κάνει output ένα αρχείο hello, ΣΚΕΤΟ!, χωρίς .file type. ΑΥΤΟ ΤΟ ΑΡΧΕΙΟ ΔΕΝ ΘΑ ΤΡΕΞΕΙ ΣΤΑ WINDOWS, ΔΕΝ ΕΙΝΑΙ .EXE!!!
+Οπότε, κάνω:
+-> sudo apt install mingw-w64 (to compiler των windows)
+
+Ύστερα, μπορώ να compilάρω script προς μορφή .exe, εντός του wsl, με:
+-> x86_64-w64-mingw32-gcc hello.c -o hello.exe
+
+Το τρέχω:
+-> ./hello
+
+!!! Εάν στο αρχείο .c μου χρησιμοποιώ custom βιβλιοθήκη (πχ libcs50), αναγκαστικά θα το κάνω compile με χρήση του WSL compiler (GCC) !!!
+Εγκαθιστώ τις βιβλιοθήκες, μέσω του WSL terminal:
+-> 	git clone https://github.com/cs50/libcs50.git
+	cd libcs50
+	make
+	sudo make install
+	sudo ldconfig
+	gcc hello2.c -lcs50 -o hello2
+
+________________________________________________________________________________________________________________________________________
+
+answer = get_string("Text");
+printf("Hello, %s\n", answer);
+
+Linux Commands:
+	cd -> Change directory
+	cp -> copy file
+	ls -> list all of current directory
+	mkdir -> make new directory
+	mv -> move [mv file ..] -> moves the file one folder up
+	rm -> remove (delete)
+	rmdir -> remove directory
+________________________________________________________________________________________________________________________________________
+
+CONDITIONALS
+βλέπε ~/C/hello/conditionals.c
+
+if (x < y)
+{
+	
+}
+else / else if (x == y)
+{
+
+}
+
+TYPES and equivalent escape characters (FORMAT CODES)
+___________________________________________________________________________________________
+bool (8bits)
+char (single character) (8bits)-> %c (χρησιμοποιώ single quotes ('') αντί για double quotes (" "))
+double (64bits)
+float (32bits) -> %f -> Divison of many decimal digits can be formatted by: 0.5%f means that it will display 5 DECIMAL DIGITS (decimal_digits.c)
+
+int (32bits) -> %i
+long (64bits) -> %li
+string -> %s (χρησιμοποιώ double quotes (" ") αντί για single quotes (''))
+address of a variable -> %p
+________________________________________________________________________________________________________________________________________
+VARIABLES
+int counter = 0;
+counter = counter + 1; (counter += 1;) (counter++;)
+________________________________________________________________________________________________________________________________________
+LOGICAL OPERATORS (agree.c)
+-> || OR
+-> && AND
+-> Inverter !(n < 0) == n >= 0
+________________________________________________________________________________________________________________________________________
+LOOPS (loops dir)
+	WHILE
+	_____
+	int = 3;
+	while (i>0)
+	{
+	do do do
+	i--;
+	}
+
+	FOR LOOP
+	________
+	for (int i = 0; i < 3; i++)
+	{
+		printf("meow\n");
+	}
+
+continue;	(loop_input.c)
+break;		(loop_input.c)
+
+I can initialize two or more variables (length/str.c).
+for (int i = 0, n = strlen(s); i < n; i++)
+
+	DO WHILE
+	________
+
+do while loops keeps repeating as long as the condition is true, in this case, n < 1. The loop will continue to prompt the user for input until a positive integer is entered. Do while loops are useful when you want to ensure that the loop body is executed at least once, regardless of the initial condition. In this case, it guarantees that the user will be prompted for input at least once before checking if the input is valid.
+
+int main(void)
+{
+    int n; // Declare n outside the loop to use it in the for loop
+    do
+    {
+        n = get_int("Please enter a positive integer: ");
+    }
+    while (n < 1);
+    for (int i = 0; i < n; i++)
+    {
+        printf("I looped %i!\n", i + 1);
+    }
+}
+
+________________________________________________________________________________________________________________________________________
+FUNCTIONS (functions dir)
+
+I create the function at the top, before being called later in a lower line of code
+ I could write the fucntion below the main function, but I would have to declare the function prototype above the main function. The function prototype is a declaration of the function that tells the compiler about the function's name, return type, and parameters. It allows the compiler to check for correct usage of the function in the code before it is defined
+
+________________________________________________________________________________________________________________________________________
+CONSTANTS
+
+const int n = 1;
+
+This shall not be changed as value in the code. if i change it, the compiler wont let me do that.
+CONVENTIONALLY: Constants are capitalized
+
+________________________________________________________________________________________________________________________________________
+INTEGER OVERFLOW
+
+calculator.c
+
+________________________________________________________________________________________________________________________________________
+ARRAYS - DEBUGGING
+
+debug50 (buggy.c)
+use: debug50 ./buggy.c
+
+I add a breakpoint to the left of the code Line (little Red dot). This is the stop point up to which it will debug
+In debug mode, if the breakpoint is on a Line of a variables that have yet to be given a value, it will display something like:
+variable = 32758 (garbage value)
+
+Controls:	Pause
+		Step-Over Line: Go to next line and execute it.
+		Step-Into Line: Press it and it goes into the current function
+________________________________________________________________________________________________________________________________________
+COMPILING
+
+Compiling is concluded of these parts - steps:
+	1)	Preprocessing – Processes directives (like #include and #define), expands macros, and removes comments.
+	2)	Compiling – Translates the preprocessed source code into assembly language while checking for syntax errors.
+	3)	Assembling – Converts the assembly code into machine code (object files).
+	4)	Linking – Combines object files and required libraries to create the final executable program.
+________________________________________________________________________________________________________________________________________
+TYPES
+
+bool – 1 byte
+char – 1 byte
+short – 2 bytes
+int – 4 bytes
+long – 8 bytes (4 bytes on some systems, such as Windows)
+long long – 8 bytes
+float – 4 bytes
+double – 8 bytes
+long double – 16 bytes (may be 8, 12, or 16 bytes depending on the compiler/system)
+wchar_t – 2 or 4 bytes (system-dependent)
+pointer - 8 bytes
+
+Βλέπε scores.c: score1 = 85;
+    score2 = 90;
+    score3 = 78;
+    printf("Average score: %.2f\n", (score1 + score2 + score3) / (float) 3);
+
+, δηλώνω (float) 3 Ή αλλιώς γράφω 3.0 για να μου δώσει αποτέλεσμα float
+
+ARRAY: a chunk of memory, back to back to back
+Δηλαδή, αντί του: score1 = 85;
+    score2 = 90;
+    score3 = 78;
+κάνω int scores[3], ένα array δλδ για 3 integers
+//int scores[3] = {85, 90, 78};
+//or
+//int scores[3];
+//scores[0] = 85;
+//scores[1] = 90;
+//scores[2] = 78;
+
+Στα arrays, δεν μπορώ να γνωρίζω το len της, όπως την python. Θα πρέπει να δηλώνω το len της ως int input στο function της (βλ. scores_copy.c)
+
+Μπορώ να κάνω print ένα char με την χρήση %i. Θα εκτυπώσει τον ASCII αριθμό αυτού του χαρακτήρα
+
+Tο string ουσιαστικά είναι ένα array από char (βλ. C/arrays/strings.c
+
+Ο compiler "τερματίζει" το κάθε string που δηλώνουμε, με την ακριβώς επόμενη θέση στο array, με 1byte 0 (00000000). Π.χ.:
+
+#include <cs50.h>
+string s = "Hi!";
+s[0] = 'H'
+s[1] = 'i'
+s[2] = '!'
+s[3] = '' (κενό ASCII, αλλιώς \0, αλλιώς ΝULL)
+
+Thats actually how printf works, it will print the string until it finds a null terminator, which is the character with ASCII value 0. In this case, s[3] is the null terminator, so printf will stop printing at that point.
+
+Example: (strings.c)
+void example(void)
+{
+    string words[3];
+    words[0] = "one";
+    words[1] = "two";
+    words[2] = "three";
+
+    printf("Characters of %s is: %c %c %c", words[0], words[0][0], words[0][1], words[0][2]);
+_______________________________________________________________________________________________________________________________________
+STRING.H (length.c)
+CTYPE.H (uppercase.c)
+Uppercasing (uppercase.c), islower(), toupper()
+
+_______________________________________________________________________________________________________________________________________
+MAIN
+
+Είναι standardized και είναι η πρώτη function που καλείται
+int main (void):
+
+-> void: δεν επιδέχεται command-line arguments κατά την εκτέλεση στο τερματικό
+-> int argc, string argv[]: argc είναι ένας μετρητής των πόσων (πλήθος) arguments συμπληρώθηκαν, argv[] είναι ενα array των ΠΟΙΟΝ συμπληρώθηκαν (./main/greet.c)
+ΠΑΡΑΔΕΙΓΜΑ: ./hello Paris	[argc = 2, argv[2], argv[1] = "Paris]
+
+Return (Exit Status): Στο τερματικό:
+		-> echo $?
+
+Δίνει το exit status από το προηγούμενο πρόγραμμα που έτρεξα
+_______________________________________________________________________________________________________________________________________
+ALGORITHMS
+
+Linear Search - O(n)
+Binary search - O(log2n), sorted array of data
+Selection Sort, Bubble Sort - O(n^2)
+Merge Sort - O(nlog2n)
+
+LINEAR SEARCH
+search/strings.c: #include <string.h> για να ελέγξω ισότητα μεταξύ strings
+search/phonebook.c
+Χρησιμοποιώ strcmp (string compare). strcmp returns 0, positive or negative
+
+STRUCTS (like Python Dictionaries)
+Create new Data Type
+typedef struct
+{
+	string name;
+	string number;
+} person;
+
+SORTING
+_______________________________________________________________________________________________________________________________________
+Selection Sort
+Bubble Sort
+
+Recursion (A function that calls itself) - Base cases. Conditionals that ask, and answers are yes or no, to either end a recursive function, or continue executing it
+
+If no doors left
+Return false
+If number behind middle door
+Return true
+Else if number < middle door
+Search left half
+Else if number > middle door
+Search right half
+
+Merge Sort:
+
+If only one number
+Quit
+Else
+Sort left half of numbers
+Sort right half of numbers
+Merge sorted halves
+
+_______________________________________________________________________________________________________________________________________
+WEEK 4 - MEMORY
+
+0x - Σημαίνει ότι ακολουθεί, είναι σε hex
+
+- addresses.c
+
+Εκτυπώνω το memory address ένός variable n, με %p, &n
+
+POINTERS.
+An integer that stores the value of memory address of a variable, i.e. int *p = &n (Το p έχει αποθηκευμένο την τιμή της διεύθυνσης μνήμης της μεταβλητής n
+
+When i declare a pointer p, what happens to memory?
+
+- De-reference-ing. I can print the value of a variable n, using its pointer p, by: printf("%i\n", *p);
+
+A string is actually the address i.e. 0xAAAA of the First char of a string. (addresses/sringaddress.c)
+string s = "HI!";
+printf("%p\n", s);// this prints the ADDRESS of the whole string! it does not need a '&'
+printf("%p\n", &s[0]); //prints the address of the char s[0]. i.e. 0x561748003
+printf("%p\n", &s[1]); //prints the address of the char s[1], i.e. 0x561748004
+
+!!! string s == char *s.
+Δηλαδή,
+typedef char *string
+
+Pointer arithmetic (addresses/sringaddress.c)
+
+Εξήγηση για το strcmpr, μεταξύ 2 strings.
+char *s = "Hii"
+char *q = "Byee"
+Το s και το q, καταλαμβάνουν θέσεις μνήμης στις οποίες οι τιμές είναι δείκτες προς άλλη θέση μνήμης, στην οποία αποθηκεύεται το πρώτο char τους. Άρα, το strcmpr ουσιαστικά διαβάζει τα s, q, παραπέμπεται αντίστοιχα στις θέσεις μνήμης των πρώτων χαρακτήρων των strings s & q, και συγκρίνει διαδοχικά, αυτά τα chars
+
+Copying strings (copy/copy.c)
+__________________________________________________________________________________________________________________________________________
+MALLOC (memory alloc.) & FREE
+strcpy(destination, source);
+malloc(# of bytes): Allocates a chunk of memory for use
+free(*pointer): Free the allocated memory that the pointer *p points at, so to avoid cluttering etc.
+
+NULL: Memory of address 0x000000000
+In the case of get_string, the computer COULD return NULL (Copy.c)
+malloc allocates memory from the top of the heap. Local variables & functions use memory from the stack
+__________________________________________________________________________________________________________________________________________
+VALGRIND
+memory/memory.c
+Κοιτάζει το εκτελέσιμο compiled program και ελέγχει για σωστή εκμετάλλευση της παρεχόμενης μνήμης σε αυτό. Δηλαδή:
+valgrind ./memory.c
+Δίνει:
+
+== 129049 == Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright:
+== 129049 == Command: ./memory
+== 129049 ==
+== 129049 == Invalid write of size 4
+at 0x109170: main (memory. c: 11)
+Address 0x4b9f04c is 0 bytes after a block of size 12 alloc'd
+at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_men
+by 0x109151: main (memory.c:8)
+
+== 129049 == HEAP SUMMARY:
+in use at exit: 12 bytes in 1 blocks
+total heap usage: 1 allocs, 0 frees, 12 bytes allocated
+
+== 129049 == 12 bytes in 1 blocks are definitely lost in loss record 1 of 1
+at 0x4846828: malloc (in /usr/libexec/valgrind/vgpreload_men
+by 0x109151: main (memory. c:8)
+
+== 129049 == LEAK SUMMARY:
+definitely lost: 12 bytes in 1 blocks						//lost διότι ξέχασα να κάνω free το memory!
+indirectly lost: 0 bytes in 0 blocks
+possibly lost: 0 bytes in 0 blocks
+still reachable: 0 bytes in 0 blocks
+__________________________________________________________________________________________________________________________________________
+GARBAGE VALUES (garbage/garbage.c)
+
+CAUTION!!!!!!!!!!!!!!!!! π.χ.
+int main(void)
+
+int *x;
+int *y;
+
+x= malloc(sizeof(int));
+
+*x = 42;
+*y = 13;		-> ΠΡΟΣΟΧΗ! δεν ξέρω τι περιέχεται εντός του μέρους μνήμης στο οποίο δείχνει ο pointer y!! Είναι επικίνδυνο να το εφαρμόσω ετσι
+
+y = x;
+
+*y = 13;
+
+ΠΑΝΤΑ κάνω malloc!!
+__________________________________________________________________________________________________________________________________________
+SWAPPING VALUES (swap/swap.c)
+We do that by passing by reference, meaning using variables addresses and pointers
+__________________________________________________________________________________________________________________________________________
+SCANF (get/get.c)
+__________________________________________________________________________________________________________________________________________
+FILE I/O (io/io.c)
+fopen
+
+fclose
+
+fprintf
+
+fscanf
+
+fread
+
+fwrite
+
+fseek
+__________________________________________________________________________________________________________________________________________
+DATA STRUCTURES (list/list.c, dynamiclist.c, sorted_link_list.c)
+
+queues - FIFO
+stacks - LIFO
+dictionary
+
+realloc: Reallocs previously existing mallocs (*list) by: realloc(list, new_size)
+struct: ->
+
+Linked lists (list/list2.c): A stitched-byte array, of bytes not in the same straight line. Works like this in memory:
+Lets say a linked list l, that has 3 integers ( l[3] )
+The l[0], now uses 4 + 8 bytes, the +8 used as a 8-byte POINTER to the next (l[1]) integer of the array
+
+SOS SOS SOS SOS
+Append - Prepend Linked LIst!!! βλέπε list/list_append.c, list_prepend,c)
+SOS SOS SOS SOS
+
+typedef struct node
+{
+int number;
+struct node *next;
+} node;
+
+__________________________________________________________________________________________________________________________________________
+TREES & HASHES TABLES
+Hash function
+Tries
+__________________________________________________________________________________________________________________________________________
+STACKS
+
+typedef struct stack
+{
+	VALUE array[SIZE];
+	int top;
+} stack
+
+Λειτουργούν ως LIFO, pushing & popping
+
+void push(stack *s, VALUE data);
+
+εάν stack s;
+s.top = 0;
+τότε push(&s, data);		//Χρησιμοποιώ pointers!!
+pop(&s, data)
+
+ΠΟΛΥ ΣΗΜΑΝΤΙΚΟ!! Το s.top σημαίνει η θέση που θα μπει το επόμενο στεοιχείο, όχι το current top!
+__________________________________________________________________________________________________________________________________________
+QUEUES
+
+typedef struct _queue
+{
+
+VALUE array[CAPACITY];
+int front;
+int size;
+
+queue;
+
+}
+__________________________________________________________________________________________________________________________________________
+HASH TABLES
+
+Πρόκειται ουσιαστικά για ένα array που περιλαμβάνει nodes μιας linked list
+
+. A hash table amounts to a combination of two things with
+which we're quite familiar.
+
+. First, a hash function, which returns an nonnegative integer value
+called a hash code.
+. Second, an array capable of storing data of the type we wish to place
+into the data structure.
+
+COLLISIONS
+
+. A collision occurs when two pieces of data, when run through
+the hash function, yield the same hash code.
+
+. Presumably we want to store both pieces of data in the hash
+table, so we shouldn't simply overwrite the data that
+happened to be placed in there first.
+
+. We need to find a way to get both elements into the hash table
+while trying to preserve quick insertion and lookup.
+
+Resolving collisions: Linear probing
+
+. In this method, if we have a collision, we try to place the data
+in the next consecutive element in the array (wrapping around
+to the beginning if necessary) until we find a vacancy.
+
+. That way, if we don't find what we're looking for in the first
+location, at least hopefully the element is somewhere nearby.
+. Resolving collisions: Linear probing
+
+. Linear probing is subject to a problem called clustering. Once
+there's a miss, two adjacent cells will contain data, making it
+more likely in the future that the cluster will grow.
+
+. Even if we switch to another probing technique, we're still
+limited. We can only store as much data as we have locations
+in our array.
+__________________________________________________________________________________________________________________________________________
+TRIES
+
+. What about a slightly different kind of data structure where
+the key is guaranteed to be unique, and the value could be as
+simple as a Boolean that tells you whether the data exists in
+the structure?
+· Tries combine structures and pointers together to store data in
+an interesting way.
+
+. The data to be searched for in the tries is now a roadmap.
+. If you can follow the map from beginning to end, the data exists in
+the tries.
+. If you can't, it doesn't.
+
+. Unlike with a hash table, there are no collisions, and no two
+pieces of data (unless they are identical) have the same path.
+
+. To insert an element into the trie, simply build the correct path
+from the root to the leaf.
+
+typedef struct trie
+
+char university[20];
+struct _trie* paths[10];
+
+trie;
+
+}
+
+__________________________________________________________________________________________________________________________________________
+SQL
+
+CRUD - Create, Read, Update, Destroy
+Data types: BLOB, INTEGER, NUMERIC, REAL, TEXT
+Συμπληρωματικά, NOT NULL & UNIQUE, PRIMARY KEY & FOREIGN KEY
+NOT NULL: This table's column data cannot be NULL
+UNIQUE: Every element of a column of a table, must be unique (like IDs)
+PRIMARY KEY: A UNIQUE element of a column that is actually like the enumeration of rows
+FOREIGN KEY: A primary key that appears in another table within the same database, that connects the two tables
+
+
+>> sqlite3 database.db				//Creates a new db "database", OR opens it if already existing
+sqlite> .mode csv				// Goes into csv mode
+sqlite> .import favorites.csv favorites		//Creates a new table, importing a csv file, called favorites
+sqlite> .quit
+>>.schema					//Gives the design of the db (tables, rows, columns etc)
+>>SELECT * FROM database;			//Prints out a terminal table of the database	
+>>SELECT column FROM database;			//Selects and prints out a table only of the "column" column data
+
+AVG
+
+COUNT
+
+DISTINCT
+
+LOWER
+
+MAX
+
+MIN
+
+UPPER
+
+GROUP BY
+LIKE
+LIMIT
+ORDER BY
+WHERE
+
+>>SELECT COUNT(\\\*) FROM database;		//Selects the count of all of the rows from the database
+>>SELECT DISTINCT(column) FROM database;	//Selects the distinct items from the column "column" of the database
+>>SELECT COUNT(DISTINCT(column) from database;	//Selects the distinct items from the column "column" and counts them
+>>SELECT COUNT(\\\*) FROM database WHERE column = 'example';
+Escaping characters, e.g.:
+>>SELECT COUNT(\\\*) FROM database WHERE column = 'example' AND column2 = 'Hey It'\*\*'\*\*s me'
+>>SELECT COUNT(\\\*) FROM database WHERE column = 'example' AND column2 LIKE 'Hello, %';	//LIKE means the string is 'Hello, \\\[AND WHATEVER ELSE]
+>>SELECT column, COUNT(\\\*) FROM database GROUP BY column;
+>>SELECT column, COUNT(\\\*) FROM database GROUP BY column ORDER BY COUNT(\\\*) DESC;
+//Selects only the "column" column data and their discrete counts, and arranges the by descending order of COUNT(*)
+
+Aliases (renaming)
+
+>>SELECT column, COUNT(\\\*) AS Count FROM database GROUP BY column ORDER BY COUNT(\\\*) DESC;
+
+SELECT column, COUNT(*) AS Count FROM database GROUP BY column ORDER BY COUNT(*) DESC LIMIT 1;
+
+INSERTING
+
+INSERT INTO database (column, ... ) VALUES (value, ... );
+
+DELETING
+
+DELETE FROM database where CONDITION
+
+UPDATING
+
+UPDATE database SET column = value WHERE condition;
+
+DROPPING
+
+DROP TABLE database						//Εξαφανίζει πλήρως το database
+
+One-to-one relationship
+
+**>>**SELECT * FROM shows WHERE id IN (SELECT show_id FROM ratings WHERE rating >= 7.0 LIMIT 10);
+	- Η έσω παρένθεση σημαίνει: Δώσε ένα column με 10 στοιχεία (SELECT show_id LIMIT 10) από το table "ratings" της βάσης δεδομένων. 	όπου η στήλη rating έχει μεγαλύτερη τιμή από 7.0.
+	- Η έξω παρένθεση σημαίνει δώσε ΌΛΑ τα rows από το table shows, όπου η τιμή της στήλης id βρίσκεται εντός του ΜΝΟΝΟΣΤΗΛΟΥ πινακα 	της έσω παρένθεσης
+
+ΠΡΟΣΟΧΗ!! η έσω παρένθεση ΠΡΕΠΕΙ να επιστρέφει μονόστηλο πίνακα! καθώς έχω την συνθήκη WHERE id IN..., δηλαδή ενός μόνο στοιχείου (id).
+
+Π.Χ.:	SELECT * FROM people WHERE id IN (SELECT person_id FROM stars WHERE show_id IN (SELECT show_id FROM genres WHERE genre = 'Horror' LIMIT 10) LIMIT 10) LIMIT 10;
+
+Εμφανίζει τα στοιχεία των 10 ηθοποιών που πρωταγωνιστούν σε ταινίες Horror
+
+JOINING
+
+SELECT * FROM shows
+   ...> JOIN (SELECT rating, votes FROM ratings) ON shows.id = ratings.show_id
+   ...> LIMIT 10;
+
+ id   │            title            │ year │ episodes │ show_id │ rating │ votes │
+╞═══════╪═════════════════════════════╪══════╪══════════╪═════════╪════════╪═══════╡
+│ 62614 │ Zeg 'ns Aaa                 │ 1981 │      227 │   62614 │    6.7 │   392 │
+│ 63881 │ Catweazle                   │ 1970 │       26 │   63881 │    7.9 │  1224 │
+│ 63962 │ UFO                         │ 1970 │       26 │   63962 │    7.9 │  4518 │
+│ 65269 │ Ace of Wands                │ 1970 │       46 │   65269 │    7.5 │   141 │
+│ 65270 │ The Adventures of Don Quick │ 1970 │        6 │   65270 │    7.5 │    33 │
+│ 65271 │ Albert and Victoria         │ 1970 │       12 │   65271 │    5.4 │    11 │
+│ 65272 │ All My Children             │ 1970 │     9699 │   65272 │    6.8 │  3548 │
+│ 65273 │ Archie's Funhouse           │ 1970 │       23 │   65273 │    6.8 │   219 │
+│ 65274 │ Arnie                       │ 1970 │       48 │   65274 │    7.0 │   149 │
+│ 65276 │ Barefoot in the Park        │ 1970 │       12 │   65276 │    6.6 │    80 │
+╰───────┴─────────────────────────────┴──────┴──────────┴─────────┴────────┴───────
+
+one-to-many relationship
+SELECT * FROM
+...> (shows JOIN genres ON shows.id = genres.show_id)        //sub-table
+...> LIMIT 10;
+
+many-to-many relationship
+
+for example:
+SELECT *
+FROM (
+    SELECT *
+    FROM shows
+    JOIN stars ON shows.id = stars.show_id
+    LIMIT 40
+) AS s
+JOIN people
+    ON s.person_id = people.id;
+	___________________________________________________________________________________________
+
+	SELECT title
+FROM shows
+JOIN (
+    SELECT id, show_id
+    FROM (
+        people JOIN stars ON people.id = stars.person_id
+    ) AS s
+    WHERE s.id = (
+        SELECT id
+        FROM people
+        WHERE name = 'Colin Farrell' AND birth > 1970
+    )
+) AS k
+ON shows.id = k.show_id;
+
+	OR!!
+
+SELECT name FROM people WHERE id IN (
+		SELECT person_id FROM stars WHERE show_id = (
+SELECT id FROM shows WHERE title = 'The Office' AND year = 2005
+		)
+... >
+
+... >
+
+... > );
+
+Multiple Joining!
+
+SELECT title FROM shows
+JOIN stars ON shows. id = stars. show_id
+JOIN people ON stars.person_id = people. id
+WHERE name = 'Steve Carell';
+
+SELECT title FROM shows, stars, people
+WHERE shows. id = stars. show_id
+AND people. id = stars.person_id
+AND name = 'Steve Carell';
+
+INDEXES
+___________________________________________________________________________________________
+>>.timer ON		//Will deisplay time of execution
+
+>> CREATE INDEX title_index ON table (column)		//Speeds up the SELECT
+___________________________________________________________________________________________
+RACE CONDITIONS
+___________________________________________________________________________________________
+HTML, CSS...
+
+Routers: TCP/IP, PORTS
+IP: Identify uniquely computers
+TCP/IP: Ensures delivery of package
+
+DNS: Domain Name System: Translates domain names into IP addresses
+DHCP: It is the protocol that automatically assigns IP addresses to devices on a network. It allows devices to join a network without the need for manual configuration of IP addresses. So if a phone and a laptop are connected to the same Wi-Fi network, they will be assigned different IP addresses by the DHCP server, allowing them to communicate with each other and access the internet. In order to see my actual IP address, I can use the command "ipconfig" in Windows or "ifconfig" in Linux. This will display the network configuration information, including the IP address assigned to my device by the DHCP server.
+Windows IP Configuration
+
+
+Ethernet adapter Ethernet 2:
+
+   Connection-specific DNS Suffix  . : 
+   Link-local IPv6 Address . . . . . : fe80::71b9:bdd8:c85f:e8ee%17
+   IPv4 Address. . . . . . . . . . . : 192.168.56.1
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 
+
+Wireless LAN adapter Local Area Connection* 9:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+
+Wireless LAN adapter Local Area Connection* 10:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+
+Wireless LAN adapter Wi-Fi:
+
+   Connection-specific DNS Suffix  . : 
+   Link-local IPv6 Address . . . . . : fe80::66f5:fbfc:1dd8:10db%19
+   IPv4 Address. . . . . . . . . . . : 10.60.137.182
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 10.60.137.177
+
+Ethernet adapter Bluetooth Network Connection:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+From the above, the IPv4 address is 10.60.137.182. My laptop is connected on a mobile hotspot from my phone, which has the IP address 10.60.137.177.
+For example, from windows cmd you can try: ping 10.60.137.177, to see if the phone is reachable from the laptop. If the ping is successful, it means that the laptop can communicate with the phone over the network. Lets see if a random IP address is reachable, for example, 
+
+ping 8.8.8.8
+
+If i was using ethernet cable, the IP address would be different, and it would be assigned by the router. The router acts as a gateway between my local network and the internet, allowing devices on the network to communicate with external servers and services. The router also assigns IP addresses to devices on the network using DHCP, ensuring that each device has a unique address for communication.
+
+curl: command line tool for transferring data with URLs. It supports various protocols, including HTTP, HTTPS, FTP, and more. It is commonly used for downloading files, making API requests, and testing web servers. For example, to download a file from a URL, you can use the command:
+curl -O https://example.com/file.txt
+curl for headers: curl -I https://example.com
+prints the HTTP headers of the response, which can be useful for debugging and checking server configurations.
+___________________________________________________________________________________________
+HTML
+
+In every new html file, it always starts with the following lines:
+<!DOCTYPE html>
+
+After creating my html file in a directory, having installed Node.js, I can run a local server with the command:
+npx serve or http-server. This creates a local server that serves the files in the current directory, allowing me to view and test my HTML files in a web browser. The server will provide a URL (usually http://localhost:5000 or similar) that I can open in my browser to see the rendered HTML page. In the Ports tab, i an select the port that the server is running on, and open it in my browser to view the HTML file. This is useful for testing and developing web pages locally before deploying them to a live server. By having two terminals, lets say, with activated servers, I can run two different html files in two different ports, and view them in my browser simultaneously. This is useful for testing and comparing different versions of a web page or application. Also, one server can link, through a hyperlink in a .html file, to the other server, and open the linked page in a new tab of the browser. This allows for easy navigation between different pages or sections of a website during development and testing. http-server command opes a server on a port that is not already in use. If the default port (usually 8080) is occupied, it will automatically select the next available port. You can also specify a custom port by using the -p or --port option followed by the desired port number. For example, to run the server on port 3000, you can use the command: http-
+server -p 3000. This flexibility allows you to run multiple servers on different ports without conflicts, making it easier to test and develop multiple web applications simultaneously.
+
+www.example.com/path?key=value
+Key value pairs are used to pass data to the server, often for filtering or searching. In this example, "key" is the parameter name, and "value" is the corresponding value. The server can use this information to customize the response based on the provided parameters. For instance, if you have a search feature on a website, you might use a URL like www.example.com/search?query=example to pass the search term "example" to the server, which will then return relevant results based on that query.
+
+I can check if my .html script is correct, through the validator.w3.org website. I can either copy-paste my code, or upload the .html file, or give the url of the .html file that is hosted on a server. The validator will check for errors and provide feedback on how to fix them.
+
+CSS
+_____________________________________________________________________________________________________________________
+CSS (Cascading Style Sheets) is used to style and layout web pages. It allows you to control the appearance of HTML elements, including colors, fonts, spacing, and positioning. CSS can be applied inline within HTML elements, embedded within a <style> tag in the HTML document's <head>, or linked as an external stylesheet using the <link> tag.
+
+JAVASCRIPT
+______________________________________________________________________________________________________________________
+JavaScript is a programming language that enables interactive web pages. It can be used to manipulate the Document Object Model (DOM), handle events, validate forms, and communicate with servers using AJAX. JavaScript can be included in HTML documents using the <script> tag, either inline or by linking to an external .js file. It is an essential technology for creating dynamic and responsive web applications.
+
+Conditionals:
+e.g. if (condition) { // code to execute if condition is true } else { // code to execute if condition is false }
+
+Variable declarations:
+var variableName; // Declares a variable with function scope
+Setting a value to a variable:
+let variableName = value; // Declares a block-scoped variable and assigns a value
+
+FOR loops:
+for (let i = 0; i < array.length; i++) { // code to execute for each element in the array }
+
+Placement:
+<script src="script.js"></script>
+Usually, the placement of the script is at the bottom of the html file. It can be placed on the start of the file, but we need to add a spceial Event Listener, document.addEventListener('DOMContentLoaded', function() {...} (βλέπε hello3.html)
+The javascript can be either implemented inside the <script>, or be referenced to an external "script".js file in the directory (hello4.html)
+
+===========================================================
+FLASK
+============================================================
+flask run:
+In our directory, a minimum file of "app.py" is needed, and also a requirements.txt file, which contains the dependencies of the project. The requirements.txt file is used to specify the packages and their versions that are required for the Flask application to run. It allows for easy installation of dependencies using pip, ensuring that the correct versions of packages are installed in the environment. When running "flask run", Flask will look for the app.py file as the entry point of the application and start the development server.
+
+βλέπε φάκελο flask, με τα αρχεία app.py, requirements.txt, templates/index.html, templates/hello.html etc., froshims,...

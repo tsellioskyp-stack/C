@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <title>Froshims</title>
+    <h1>Register</h1>
+    <form action="/register" method="POST">
+        <input autocomplete="off" name="name" placeholder="Name">
+        <select name="sport">
+            <option selected value="">Select a sport</option>
+            <!--<option value="basketball">Basketball</option>
+            <option value="soccer">Soccer</option>
+            <option value="volleyball">Volleyball</option>-->
+            {% for sport in sports %}
+                <option value="{{ sport }}">{{ sport }}</option>
+            {% endfor %}
+            {% for sport in sports %}
+                <input name="sport" type="radio" value="{{ sport }}" id="{{ sport }}">
+                <label for="{{ sport }}">{{ sport }}</label><br>
+            {% endfor %}
+        </select>
+        <button type="submit">Register</button>
+    </form>
+{% endblock %}

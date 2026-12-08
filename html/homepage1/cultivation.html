@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link href="styles.css" rel="stylesheet">
+    <title>Cultivation &amp; Orchard Care | Almond Grove</title>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">🌿 Almond Grove</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="varieties.html">Varieties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="cultivation.html">Cultivation & Care</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="harvest.html">Harvest & Yield</a>
+                    </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-5">
+        <h1 class="fw-bold mb-2">Cultivation &amp; Orchard Management</h1>
+        <p class="lead text-muted mb-4">Key agronomic practices across the four seasons to maximize tree longevity and nut set.</p>
+
+        <div class="row g-4 mb-5">
+            <div class="col-lg-7">
+                <div class="accordion" id="careAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSoil" aria-expanded="true" aria-controls="collapseSoil">
+                                Soil Preparation &amp; Spacing
+                            </button>
+                        </h2>
+                        <div id="collapseSoil" class="accordion-collapse collapse show" data-bs-parent="#careAccordion">
+                            <div class="accordion-body">
+                                Almonds require deep, well-drained sandy loam or loam soils with a target pH of <strong>6.5 to 7.5</strong>. Ripping hardpan layers prior to planting prevents root rot. Standard orchard spacing is <strong>18 &times; 22 feet</strong> (approx. 110 trees/acre), while super-high-density hedgerow plantings use 12 &times; 16 feet.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWater" aria-expanded="false" aria-controls="collapseWater">
+                                Irrigation &amp; Regulated Deficit Irrigation
+                            </button>
+                        </h2>
+                        <div id="collapseWater" class="accordion-collapse collapse" data-bs-parent="#careAccordion">
+                            <div class="accordion-body">
+                                Mature orchards consume roughly <strong>36 to 42 acre-inches</strong> of water annually. Peak demand occurs during nut fill (May–July). Applying mild Regulated Deficit Irrigation (RDI) just prior to hull split encourages uniform hull opening and reduces hull rot disease.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNutrition" aria-expanded="false" aria-controls="collapseNutrition">
+                                Fertilization &amp; Foliar Nutrition
+                            </button>
+                        </h2>
+                        <div id="collapseNutrition" class="accordion-collapse collapse" data-bs-parent="#careAccordion">
+                            <div class="accordion-body">
+                                Split nitrogen applications across spring leaf-out, early nut development, and post-harvest recovery. Potassium supports kernel weight, while post-harvest foliar <strong>boron and zinc</strong> sprays strengthen flower buds for the following spring.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePests" aria-expanded="false" aria-controls="collapsePests">
+                                Integrated Pest &amp; Disease Management
+                            </button>
+                        </h2>
+                        <div id="collapsePests" class="accordion-collapse collapse" data-bs-parent="#careAccordion">
+                            <div class="accordion-body">
+                                Winter sanitation—shaking and destroying unharvested "mummy" nuts—is the single most effective defense against <strong>Navel Orangeworm</strong>. Bloom-time fungicide rotations protect blossoms from brown rot and shot hole fungus.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card orchard-card p-4">
+                    <h2 class="h4 fw-bold mb-3">Annual Orchard Calendar</h2>
+                    <ol class="mb-0">
+                        <li class="mb-2"><strong>January:</strong> Dormant pruning, mummy nut sanitation, frost protection checks.</li>
+                        <li class="mb-2"><strong>February:</strong> Place 2 honeybee hives/acre; monitor bloom &amp; frost events.</li>
+                        <li class="mb-2"><strong>March–April:</strong> Begin fertigation, leaf tissue sampling, and weed strip maintenance.</li>
+                        <li class="mb-2"><strong>May–June:</strong> Peak irrigation demand; monitor spider mites and hull split timing.</li>
+                        <li class="mb-2"><strong>August–October:</strong> Mechanical shaking, floor drying, sweeping, and hulling.</li>
+                        <li><strong>November–December:</strong> Post-harvest irrigation, foliar zinc/boron, cover crop seeding.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 Almond Grove — Comprehensive Guide to <em>Prunus dulcis</em> Cultivation.</p>
+            <p class="small mb-0">
+                <a href="index.html" class="footer-link">Home</a> |
+                <a href="varieties.html" class="footer-link">Varieties</a> |
+                <a href="cultivation.html" class="footer-link">Cultivation</a> |
+                <a href="harvest.html" class="footer-link">Harvest &amp; Yield</a>
+            </p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

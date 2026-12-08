@@ -1,0 +1,24 @@
+10 HTML Tags Used:
+1. <nav>
+2. <main>
+3. <h1>
+4. <h2>
+5. <h3>
+6. <p>
+7. <ul>
+8. <li>
+9. <table>
+10. <form>
+
+5 CSS Used:
+1. font-family
+2. background-color
+3. color
+4. margin-bottom
+5. padding
+
+Bootstrap Usage:
+I used Bootstrap to create a responsive navigation bar, styled tables, cards, and buttons that work well on both phones and computers.
+
+JavaScript Usage:
+I used JavaScript to make a button on the home page cycle through almond facts and a form on the harvest page calculate estimated almond yields.

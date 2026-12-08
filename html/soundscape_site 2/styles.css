@@ -1,0 +1,141 @@
+/* Simple styles for the Soundscape website */
+:root {
+  --background: #f7f6f2;
+  --surface: #ffffff;
+  --text: #252525;
+  --muted: #666666;
+  --accent: #356859;
+  --border: #ddddda;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+h1, h2, h3 { line-height: 1.2; }
+p { color: var(--muted); }
+a { color: var(--accent); }
+.site-nav {
+  background: #263f38;
+  border-bottom: 1px solid #1d332d;
+}
+.navbar { padding: .8rem 0; }
+.navbar-brand { color: white; }
+.brand-mark {
+  display: inline-block;
+  padding: 0 .45rem;
+  margin-right: .3rem;
+  background: white;
+  color: #263f38;
+  border-radius: 3px;
+}
+.nav-link { color: #eeeeea !important; }
+.nav-link:hover, .nav-link.active { color: #c6e3b2 !important; }
+.hero-section {
+  padding: 5rem 0;
+  background: #e8eee8;
+  border-bottom: 1px solid var(--border);
+}
+.hero-content { max-width: 1140px; }
+.eyebrow {
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.hero-section h1, .page-hero h1 {
+  max-width: 760px;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  margin: .8rem 0 1rem;
+}
+.hero-section h1 span, .page-hero h1 span { color: var(--accent); }
+.hero-copy { max-width: 620px; font-size: 1.1rem; }
+.btn-accent {
+  background: var(--accent);
+  color: white;
+  border: 1px solid var(--accent);
+}
+.btn-accent:hover { background: #274d42; color: white; }
+.section-pad { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.section-heading { margin-bottom: 1.2rem; }
+.muted-copy { color: var(--muted); }
+.feature-card, .genre-detail, .artist-card, .tip-card, .prompt-card, .newsletter-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.feature-card { padding: 1.5rem; min-height: 250px; }
+.feature-card h3 { margin: .6rem 0; }
+.card-symbol { font-size: 1.8rem; color: var(--accent); }
+.card-kicker { color: var(--muted); font-size: .75rem; font-weight: bold; }
+.text-link { font-weight: bold; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+.page-hero {
+  padding: 3.5rem 0;
+  background: #e8eee8;
+  border-bottom: 1px solid var(--border);
+}
+.page-hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
+.page-hero .hero-copy { margin-bottom: 0; }
+.filter-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.btn-filter { margin: .15rem; border: 1px solid var(--border); background: white; color: var(--text); }
+.btn-filter:hover, .btn-filter.active { background: var(--accent); color: white; border-color: var(--accent); }
+.genre-detail { height: 100%; padding: 1.5rem; }
+.detail-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.genre-number { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
+.mood-tag { font-size: .7rem; color: var(--muted); }
+.genre-detail h3 { font-size: 1rem; margin-top: 1.4rem; }
+.genre-detail ul { padding-left: 1.3rem; color: var(--muted); }
+.starter-pick { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.5rem; }
+.callout-strip { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #e8eee8; border-radius: 5px; }
+.callout-strip p { margin: 0; }
+.callout-icon { font-size: 1.5rem; }
+.artist-toolbar { margin-bottom: 1rem; }
+.artist-card { height: 100%; overflow: hidden; }
+.artist-art { height: 140px; display: grid; place-items: center; background: #dce6df; }
+.artist-art span { font-size: 2.5rem; font-weight: bold; color: #294e42; }
+.art-daft { background: #d9d8e8; }
+.art-nina { background: #e8dfcf; }
+.art-radio { background: #d7e4e3; }
+.art-kendrick { background: #ead8d6; }
+.art-aphex { background: #d5e5d9; }
+.art-etta { background: #ead9e0; }
+.artist-card-body { padding: 1.2rem; }
+.artist-card h2 { font-size: 1.35rem; }
+.artist-card-body > p { font-size: .95rem; }
+.favorite-btn { width: 36px; height: 36px; border: 1px solid var(--border); background: white; border-radius: 50%; font-size: 1.3rem; }
+.favorite-btn[aria-pressed="true"] { color: #b3324a; }
+.saved-note { margin-top: 1.2rem; color: var(--muted); }
+.empty-state { padding: 1.5rem; border: 1px dashed var(--border); text-align: center; }
+.timeline { border-left: 2px solid var(--border); margin-left: .6rem; }
+.timeline-step { display: flex; gap: 1rem; padding: 0 0 1.8rem 1.2rem; position: relative; }
+.timeline-step::before { content: ''; width: 9px; height: 9px; background: var(--accent); border-radius: 50%; position: absolute; left: -5px; top: .4rem; }
+.step-number { color: var(--accent); font-weight: bold; }
+.timeline-step h3 { font-size: 1.15rem; }
+.prompt-card, .tip-card { padding: 1.5rem; }
+.prompt-icon { font-size: 1.5rem; }
+.prompt-card h2 { font-size: 1.5rem; }
+.prompt-counter { display: flex; justify-content: space-between; border-top: 1px solid var(--border); margin-top: 1rem; padding-top: .8rem; color: var(--muted); font-size: .85rem; }
+.practice-band { background: #e8eee8; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.practice-band h2 { font-size: 1.8rem; }
+.site-footer { padding: 1.3rem 0; border-top: 1px solid var(--border); font-size: .9rem; }
+.site-footer .container { align-items: center; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+.footer-links a { text-decoration: none; }
+.form-control { background: white; color: var(--text); }
+.form-message { min-height: 1rem; font-size: .9rem; }
+@media (max-width: 767px) {
+  .hero-section { padding: 3.5rem 0; }
+  .section-pad { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .page-hero { padding: 2.5rem 0; }
+  .artist-card-body > p { min-height: 0; }
+  .site-footer .container { align-items: flex-start; }
+  .filter-row { align-items: flex-start; }
+}

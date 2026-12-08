@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>hello, title</title>
+    </head>
+    <body>
+        <style>
+            body {
+                background-color: red;
+                font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif, sans-serif;
+            }
+            header {
+                color: blue;
+                background-color: lightgray;
+                text-align: center;
+            }
+            main {
+                font-family: 'Times New Roman', Times, serif, sans-serif;
+                background-color: lightyellow;
+            }
+            footer {
+                color: white;
+                background-color: black;
+                text-align: center;
+            }
+            /* A custom class that can be applied to any element. To do so, add the class attribute to an HTML element */
+            .custom-class {
+                color: green;
+                font-weight: bold;
+            }
+            /* I can create a .css file and link it to this HTML file using the <link> tag in the <head> section. This allows me to separate my CSS from my HTML, making it easier to maintain and reuse styles across multiple pages. By creating a separate CSS file, I can apply the same styles to multiple HTML pages without having to repeat the style definitions in each page, by referencing the external CSS file inside the <element> section */
+        </style>
+        hello, body
+        <header>
+            hello, check out the css
+        </header>
+        <main>
+            <div>hello, div</div>
+            
+            <div>hello, div</div>
+            <p>hello, p</p>
+            <div>hello, div</div>
+                <p1 class="custom-class">hello, p1</p1>
+                <p2>hello, p2</p2>
+                <p3>
+                    <link rel="stylesheet" href="home.css">
+                    hello, p3
+                </p3>
+            </div>
+        </main>
+        <footer>
+            <p>hello, footer</p>
+        </footer>
+        <footer2>
+            <p>hello, footer2</p>
+        </footer2>
+    </body>
+</html>

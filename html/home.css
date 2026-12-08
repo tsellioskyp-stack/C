@@ -1,0 +1,29 @@
+body {
+                background-color: magenta;
+                font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif, sans-serif;
+            }
+            header {
+                color: blue;
+                background-color: lightgray;
+                text-align: center;
+            }
+            main {
+                font-family: 'Times New Roman', Times, serif, sans-serif;
+                background-color: lightyellow;
+            }
+            footer {
+                color: white;
+                background-color: black;
+                text-align: center;
+            }
+            /* A custom class that can be applied to any element. To do so, add the class attribute to an HTML element */
+            .custom-class {
+                color: green;
+                font-weight: bold;
+            }
+            p3 {
+                color: red;
+                background-color: lightblue;
+                text-align: center;
+            }
+            /* I can create a .css file and link it to this HTML file using the <link> tag in the <head> section. This allows me to separate my CSS from my HTML, making it easier to maintain and reuse styles across multiple pages. */

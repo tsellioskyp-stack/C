@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <link href="styles.css" rel="stylesheet">
+        <title>Growing Almonds - Harvest</title>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Almond Growing</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="varieties.html">Varieties</a></li>
+                        <li class="nav-item"><a class="nav-link" href="care.html">Tree Care</a></li>
+                        <li class="nav-item"><a class="nav-link" href="harvest.html">Harvest</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container mt-4">
+            <h1>Harvesting Almonds</h1>
+            <p>Almonds are ready to harvest in late summer or early fall when the green outer hull splits open and dries out.</p>
+
+            <h3>Steps to Harvest</h3>
+            <ul>
+                <li><strong>Step 1:</strong> Gently shake the branches so the ripe nuts fall onto a clean tarp on the ground.</li>
+                <li><strong>Step 2:</strong> Peel off the dry outer hulls by hand.</li>
+                <li><strong>Step 3:</strong> Let the in-shell almonds dry in a warm, airy spot for 1 to 2 weeks.</li>
+                <li><strong>Step 4:</strong> Crack the shells or store them in an airtight container.</li>
+            </ul>
+
+            <hr>
+
+            <h3>Simple Harvest Estimator</h3>
+            <p>Enter how many mature trees you have to estimate your harvest weight:</p>
+            <form id="harvest-form" class="mb-3" style="max-width: 350px;">
+                <label for="tree-count" class="form-label">Number of Mature Trees:</label>
+                <input type="number" id="tree-count" class="form-control mb-2" value="5" min="1">
+                <button type="submit" class="btn btn-primary">Estimate Harvest</button>
+            </form>
+            <p id="estimate-output" class="fw-bold"></p>
+        </main>
+
+        <footer class="text-center mt-5 py-3 border-top">
+            <p>Almond Growing Guide - CS50 Homepage Project</p>
+            <p>
+                <a href="index.html">Home</a> |
+                <a href="varieties.html">Varieties</a> |
+                <a href="care.html">Tree Care</a> |
+                <a href="harvest.html">Harvest</a>
+            </p>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>

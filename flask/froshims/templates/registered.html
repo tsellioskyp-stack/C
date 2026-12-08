@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <h1>Registered</h1>
+    <p>{{ name }} has been registered for {{ sport }}.</p>
+    <p>Current Registrants:</p>
+    <ul>
+        {% for registrant_name, registrant_sport in registrants.items() %}
+            <li>{{ registrant_name }} - {{ registrant_sport }}</li>
+        {% endfor %}
+    </ul>
+    <!-- Also can display the whole database as: -->
+    <p>Database Contents:</p>
+    <ul>
+        {% for registrant in db.execute("SELECT * FROM registrants") %}
+            <li>{{ registrant.name }} - {{ registrant.sport }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

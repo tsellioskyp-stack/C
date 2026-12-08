@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link href="styles.css" rel="stylesheet">
+    <title>Almond Grove | Modern Almond Cultivation Guide</title>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">🌿 Almond Grove</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="varieties.html">Varieties</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cultivation.html">Cultivation & Care</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="harvest.html">Harvest & Yield</a>
+                    </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section text-center py-5">
+            <div class="container py-4">
+                <span class="badge rounded-pill bg-light text-dark mb-3 px-3 py-2">Mediterranean &amp; Semi-Arid Horticulture</span>
+                <h1 class="display-4 fw-bold mb-3">The Art &amp; Science of Growing Almonds</h1>
+                <p class="lead mx-auto mb-4" style="max-width: 720px;">
+                    From dormant winter chill hours to late-summer hull split, discover everything required to establish, pollinate, and harvest a thriving <strong>Prunus dulcis</strong> orchard.
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="cultivation.html" class="btn btn-almond btn-lg">Explore Cultivation</a>
+                    <a href="varieties.html" class="btn btn-outline-light btn-lg">Compare Varieties</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container my-5">
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <article class="card h-100 orchard-card p-4">
+                        <div class="card-body">
+                            <h2 class="h4 card-title">1. Orchard Climate</h2>
+                            <p class="card-text">Almonds thrive in warm, dry summers and mild, wet winters, requiring 200 to 500 chill hours below 7°C (45°F) for uniform spring bloom.</p>
+                            <a href="cultivation.html" class="btn btn-sm btn-outline-success mt-2">Soil &amp; Climate Guide &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="card h-100 orchard-card p-4">
+                        <div class="card-body">
+                            <h2 class="h4 card-title">2. Pollination &amp; Varieties</h2>
+                            <p class="card-text">Most traditional cultivars are self-incompatible and require compatible pollinizer rows alongside active honeybee colonies in February.</p>
+                            <a href="varieties.html" class="btn btn-sm btn-outline-success mt-2">View Cultivars &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="card h-100 orchard-card p-4">
+                        <div class="card-body">
+                            <h2 class="h4 card-title">3. Harvest &amp; Economics</h2>
+                            <p class="card-text">Trees begin bearing in year 3 and reach peak production between years 6 and 20, yielding 2,000 to 3,500 lbs of kernels per acre.</p>
+                            <a href="harvest.html" class="btn btn-sm btn-outline-success mt-2">Calculate Yield &rarr;</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="container my-5">
+            <div class="row align-items-center g-4 bg-white p-4 rounded-3 shadow-sm">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-3">Why Grow Almonds?</h2>
+                    <p>Almonds are among the highest-value perennial tree nuts globally. Unlike annual row crops, a well-managed almond orchard remains productive for 20 to 25 years.</p>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item"><strong>High Market Demand:</strong> Driven by plant-based dairy, confectionery, and healthy snack markets.</li>
+                        <li class="list-group-item"><strong>Long Shelf Stability:</strong> Dried kernels store cleanly for over a year without cold chain spoilage.</li>
+                        <li class="list-group-item"><strong>Precision Irrigation Ready:</strong> Micro-sprinklers and drip systems maximize water-use efficiency.</li>
+                    </ul>
+                    <button id="factBtn" type="button" class="btn btn-almond">Show Random Orchard Fact</button>
+                    <div id="factDisplay" class="alert alert-success mt-3 d-none" role="alert"></div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <figure class="figure mb-0">
+                        <svg viewBox="0 0 500 320" class="img-fluid rounded shadow-sm" role="img" aria-label="Illustration of an almond branch with blossoms and green almond hulls">
+                            <rect width="500" height="320" fill="#eef5eb"/>
+                            <circle cx="420" cy="60" r="35" fill="#f7d774" opacity="0.85"/>
+                            <path d="M 30 270 Q 220 180 460 110" stroke="#5c4033" stroke-width="12" fill="none" stroke-linecap="round"/>
+                            <path d="M 180 205 Q 240 130 310 90" stroke="#5c4033" stroke-width="7" fill="none" stroke-linecap="round"/>
+                            <ellipse cx="140" cy="185" rx="32" ry="14" transform="rotate(-25 140 185)" fill="#4a7c44"/>
+                            <ellipse cx="260" cy="185" rx="34" ry="15" transform="rotate(20 260 185)" fill="#3b6636"/>
+                            <ellipse cx="360" cy="115" rx="30" ry="13" transform="rotate(-15 360 115)" fill="#588f51"/>
+                            <ellipse cx="215" cy="225" rx="22" ry="30" transform="rotate(15 215 225)" fill="#8ab060" stroke="#4a7c44" stroke-width="2"/>
+                            <ellipse cx="315" cy="165" rx="20" ry="28" transform="rotate(-10 315 165)" fill="#98bf6d" stroke="#4a7c44" stroke-width="2"/>
+                            <g transform="translate(310, 90)">
+                                <circle cx="0" cy="-14" r="10" fill="#fff5f7" stroke="#f2c6d0"/>
+                                <circle cx="13" cy="-4" r="10" fill="#fff5f7" stroke="#f2c6d0"/>
+                                <circle cx="8" cy="11" r="10" fill="#fff5f7" stroke="#f2c6d0"/>
+                                <circle cx="-8" cy="11" r="10" fill="#fff5f7" stroke="#f2c6d0"/>
+                                <circle cx="-13" cy="-4" r="10" fill="#fff5f7" stroke="#f2c6d0"/>
+                                <circle cx="0" cy="0" r="6" fill="#d97b84"/>
+                            </g>
+                        </svg>
+                        <figcaption class="figure-caption mt-2">Botanical cycle: spring blossoms develop into velvety green hulls that split in late summer.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 Almond Grove — Comprehensive Guide to <em>Prunus dulcis</em> Cultivation.</p>
+            <p class="small mb-0">
+                <a href="index.html" class="footer-link">Home</a> |
+                <a href="varieties.html" class="footer-link">Varieties</a> |
+                <a href="cultivation.html" class="footer-link">Cultivation</a> |
+                <a href="harvest.html" class="footer-link">Harvest &amp; Yield</a>
+            </p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block content %}
+<!-- POST branch-->
+{% if method == "POST" %}
+    <h3>This is a POST request</h3>
+    <h1>Sign Up Successful</h1>
+    <p>Thank you for signing up!</p>
+    <p>Your email address is: {{ email }}</p>
+{% endif %}
+
+<!-- GET branch-->
+{% if method == "GET" %}
+    <h2>This is a GET request</h2>
+{% endif %}
+{% endblock %}
+
+<!-- it displays method not allowed, because -->
