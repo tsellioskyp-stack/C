@@ -13,7 +13,7 @@
     <p>Database Contents:</p>
     <ul>
         {% for registrant in db.execute("SELECT * FROM registrants") %}
-            <li>{{ registrant.name }} - {{ registrant.sport }}</li>
+            <li>{{ registrant.id }} - {{ registrant.name }} - {{ registrant.sport }}</li>
         {% endfor %}
     </ul>
 {% endblock %}

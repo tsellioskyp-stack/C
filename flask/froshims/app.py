@@ -36,7 +36,6 @@ def register():
 
     # Also insert them in the db
     db.execute("INSERT INTO registrants (name, sport) VALUES (?, ?)", name, sport)
-
     return render_template(
         "registered.html", name=name, sport=sport, registrants=REGISTRANTS, db=db
     )
