@@ -14,6 +14,11 @@
     <ul>
         {% for registrant in db.execute("SELECT * FROM registrants") %}
             <li>{{ registrant.id }} - {{ registrant.name }} - {{ registrant.sport }}</li>
+            <!-- Form to delete registrant -->
+            <form action="/delete" method="post" style="display: inline;">
+                <input type="hidden" name="id" value="{{ registrant.id }}">
+                <button type="submit">Delete</button>
+            </form>
         {% endfor %}
     </ul>
 {% endblock %}
